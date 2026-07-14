@@ -1,11 +1,27 @@
+"""main.py should only:
+
+Create the FastAPI app
+Load configuration
+Register middleware
+Register routes
+Start the application
+
+It should not contain business logic.
+
+Think of it as the conductor of an orchestra—it coordinates components rather than implementing them."""
+
 from fastapi import FastAPI
-from pydantic import BaseModel
 
-app = FastAPI()
+from app.api.v1.health import router as health_router
+from app.core.config import settings
 
-class ChatRequest(BaseModel):
-    message: str
+app = FastAPI(
+    title=settings.APP_NAME,
+    description=settings.APP_DESCRIPTION,
+    version=settings.APP_VERSION,
+)
 
-@app.post("/chat")
-async def chat(chat_request: ChatRequest):
-    return {"message": f"You said: {chat_request.message}"}
+app.include_router(
+    health_router,
+    prefix=settings.API_V1_PREFIX,
+)
