@@ -14,6 +14,9 @@ from fastapi import FastAPI
 
 from app.api.v1.health import router as health_router
 from app.core.config import settings
+from app.db.init_db import init_db
+
+init_db()
 
 app = FastAPI(
     title=settings.APP_NAME,
